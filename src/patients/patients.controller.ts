@@ -20,7 +20,7 @@ export class PatientsController {
   constructor(private readonly patientsService: PatientsService) {}
 
   // POST /patients
-  @Post()
+  @Post('create')
   @ApiOperation({ summary: 'Crear nuevo paciente' })
   @ApiResponse({ status: 201, description: 'Paciente creado exitosamente' })
   create(@Body() createPatientDto: CreatePatientDto) {
@@ -28,7 +28,7 @@ export class PatientsController {
   }
 
   // GET /patients
-  @Get()
+  @Get('read-all')
   @ApiOperation({ summary: 'Obtener todos los pacientes' })
   @ApiResponse({ status: 200, description: 'Lista de pacientes' })
   findAll() {
@@ -36,7 +36,7 @@ export class PatientsController {
   }
 
   // GET /patients/:id
-  @Get(':id')
+  @Get('read/:id')
   @ApiOperation({ summary: 'Obtener paciente por ID' })
   @ApiResponse({ status: 200, description: 'Paciente encontrado' })
   @ApiResponse({ status: 404, description: 'Paciente no encontrado' })
@@ -45,7 +45,7 @@ export class PatientsController {
   }
 
   // PATCH /patients/:id
-  @Patch(':id')
+  @Patch('update/:id')
   @ApiOperation({ summary: 'Actualizar paciente' })
   update(@Param('id') id: string, @Body() updatePatientDto: UpdatePatientDto) {
     return this.patientsService.update(id, updatePatientDto);
@@ -59,7 +59,7 @@ export class PatientsController {
   }
 
   // DELETE /patients/:id
-  @Delete(':id')
+  @Delete('delete/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Eliminar paciente' })
   remove(@Param('id') id: string) {
