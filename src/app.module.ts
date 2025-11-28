@@ -2,8 +2,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PatientsModule } from './patients/patients.modules';
-import { TumorType } from './tumor-types/entities/tumor-types.entity';
 import { TumorTypesModule } from './tumor-types/tumor-types.module';
+import { ClinicalRecordsModule } from './clinical-records/clinical-record.module';
 
 @Module({
   imports: [
@@ -24,6 +24,7 @@ import { TumorTypesModule } from './tumor-types/tumor-types.module';
 
     PatientsModule,
     TumorTypesModule,
+    ClinicalRecordsModule,
   ],
 })
 export class AppModule {}

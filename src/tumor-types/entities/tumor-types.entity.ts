@@ -7,6 +7,7 @@ import {
     Generated,
 } from 'typeorm';
 
+
 @Entity('tumor_types')
 export class TumorType {
     @PrimaryColumn('uuid')
@@ -27,4 +28,6 @@ export class TumorType {
 
     @UpdateDateColumn({ name: 'updated_at' })
     updatedAt: Date;
+
+
 }
